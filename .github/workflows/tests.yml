@@ -16,6 +16,13 @@ jobs:
         uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
+      # Some unit tests run the Terraform CLI. Without it in PATH they download it
+      # and fail, because the bundled HashiCorp signing key has expired.
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.2
+          terraform_wrapper: false
       - name: Go Tests
         run: |
           go test -v ./...
